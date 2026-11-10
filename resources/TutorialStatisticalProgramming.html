@@ -23,7 +23,6 @@ sudo apt install ess</code></pre>
    <br>This screen shows the R <i>console</i>. The console is where calculations are performed.</li>
 </ol>
  
-
 <h1>Basic calculation</h1>
 <p>Now that you have an R console open, let's perform some basic calculations.</p>
 <ol>
@@ -87,21 +86,6 @@ sudo apt install ess</code></pre>
     <br><br><img src="TutorialStatisticalProgramming/scatter2.png" alt="scatter2"></li>
 </ol>
 
-<h1>Exporting graphics</h1>
-<p>Although graphics windows are useful for visualizing your data on the computer, they are not well formatted for printing or publication. To export properly formatted graphics, you can use the <code>png</code> function. This function allows you to precisely control the size and resolution of your graphical output so that it is perfectly formatted for publication. The function assumes some knowlege of how computer graphics work. These details will not be discussed here, but they are addressed in the graphics tutorial using Gimp. See that tutorial for technical details toward understanding graphics.</p>
-<ol>
-  <li>Enter the following <code>png</code> command into your console, customizing the path name to specify where you would like to store the image on your computer:
-    <pre><code>png("/home/username/SomeFolder/TutorialStatisticalProgramming/plot.png",width=4,height=4,units="in",res=300,pointsize=10)</code></pre>
-    Note that this directory syntax is specific to linux. It will differ for Windows and Mac users who should consult Google for the correct syntax.
-    <p>What this code says is, create an image file called "plot.png" at the specified location on your computer, and make that image 4 inches high x 4 inches wide at a resolution of 300 pixels per inch. 300 pixels per inch is a standard resolution for pubication. The "pointsize" argument sets the default text size to 10 pt, which is a common font size for publication graphics.</p></li>
-  <li>When you hit enter, nothing will happen. This is because what you've done is opened an invisible plot window in the background, which is ready to accept your plot.</li>
-  <li>Re-enter the plot function from step 11 of the Functions section above. Again, this can be done quickly using your keyboard's up arrow.</li>
-  <li>Enter the device off function to close your plot window as follows:
-    <pre><code>dev.off()</code></pre>
-  </li>
-  <li>Again...nothing will happen...apparently. Use your file browser to navigate to the directory where you placed the png file. You should find "plot.png" there. Double click it to open the image in the default image viewer. You should now see a nicely formatted plot that you could add to a word processing document (see LibreOffice Word Processing tutorial).</li>
-</ol>
-
 <h1>Data frames</h1>
 <p>Vectors are useful when dealing with few data points. As the number of data points or vectors increases, it becomes useful to use data frames. Data frames refer to data tables, which can be stored as variables in R just like vectors and individual quantities.</p>
 <ol>
@@ -117,15 +101,29 @@ sudo apt install ess</code></pre>
   <li>Now lets put this to use. Suppose you would like to visually summarize the length values in your data frame with a histogram. Enter, <pre><code>hist(df$length)</code></pre></li>
 </ol>
 
+<h1>Managing file directories/folders</h1>
+<p>
+  To this point, we've used R to perform some basic calculations as we would with any calculator. None of these data, calculations, or graphics are being stored for later retrieval. However, we could imagine a number of scenarios where we would want to store this information somewhere so that we could update our script or calculations at a later time. There are also instances where you may want to import data that are stored somewhere on your computer. To effectively save code and data, you must first understand file directories, or file folders. Let's begin by creating a directory to store files related to this tutorial.
+</p>
+<ol>
+  <li>Open your file manager app. In linux, this is called Files. In Windows, it's called File Explorer. In Mac, it's called Finder.</li>
+  <li>A window with a series of directories should appear. Your file manager should default to your personal "Home" directory.</li>
+  <li>Right click (linux and Windows) or Ctrl-click (Mac) and select "New Folder" to create a new directory (Be sure not to click on an existing folder).</li>
+  <li>Call the new folder, "statsTutorial" and click save/create.</li>
+  <li> You now have a directory where you can store any files related to this tutorial.</li>
+</ol>
+
 <h1>Data import</h1>
 <p>Often we would like to import large datasets such as those that are created in spreadsheets. Although it is possible to import an number of data formats into R, the most widely used is the Comma Separated Value (csv) format. csv files are easily created using standard spreadsheet software such as LibreOffice Calc (see spreadsheet tutorial) or Microsoft Excel. In this section you will import a largdataset of archaeological sites. The sites will be explained in the final section of this tutorial. For now, just know that you are importing a dataset in which each line in the table represents an archaeological site, and each column represents some attribute associated with those sites.</p>
 <ol>
-  <li>Import the data using the read.csv function, and store the data frame under the variable name, "data",  as follows:
-    <pre><code>data&lt;-read.csv("/home/yourname/folders/TutorialStatisticalProgramming/chaccus.csv")</pre></code></li>
+  <li>Download this <a href="TutorialStatisticalProgramming/chaccu.csv" download>chaccu.csv</a> file, and store it in the StatsTutorial directory that you created above. It is important that you specify the StatsTutorial directory to ensure that you are able to properly retrieve the file in the next steps.</li>
+  <li>Now, import the csv data into R using the read.csv function under the variable name, "data", using the following code:<br>
+    <pre><code>data&lt;-read.csv("statsTutorial/chaccus.csv")</pre></code>
+  </li>     
   <li>Enter, <code>data</code>, to see your imported data table. Note that its a bit large an unwieldy.</li>
   <li>Use the head function to inspect the first few lines of the data as follows: <pre><code>head(data)</code></pre></li>
   <li>Make a simple map of the data locations by plotting the easting and northing values as follows:
-    <pre><code>plot(x=easting,y=northing,asp=1)</code></pre>
+    <pre><code>plot(x=data$easting,y=data$northing,asp=1)</code></pre>
     The asp = 1 term says to constrain the x and y axes to a 1:1 ratio because they are the same units as is the case for most geographic maps. You should see a simple map of your data points that looks as follows:</li>
   <li>You would like to know how many sites there are in this dataset, which can be assessed by asking how many lines are in the table. Get your answer with the nrow function as follows:
     <pre><code>nrow(data)</code></pre></li>
@@ -134,27 +132,54 @@ sudo apt install ess</code></pre>
     to return the average length of the chaccu features.</li>
 </ol>
 
-<h1>Scripting</h1>
+<h1>Exporting graphics</h1>
+<p>Although graphics windows are useful for visualizing your data on the computer, they are not well formatted for printing or publication. To export properly formatted graphics, you can use the <code>png</code> function. This function allows you to precisely control the size and resolution of your graphical output so that it is perfectly formatted for publication. The function assumes some knowlege of how computer graphics work. These details will not be discussed here, but they are addressed in the graphics tutorial using Gimp. See that tutorial for technical details toward understanding graphics.</p>
 <ol>
-  <li>Ubuntu users</li>
+  <li>Enter the following <code>png</code> command into your console, customizing the path name to specify where you would like to store the image on your computer:
+    <pre><code>png("statsTutoral/plot.png",width=4,height=4,units="in",res=300,pointsize=10)</code></pre>
+    <p>What this code says is, create an image file called "plot.png", and make that image 4 inches high x 4 inches wide at a resolution of 300 pixels per inch. 300 pixels per inch is a standard resolution for pubication. The "pointsize" argument sets the default text size to 10 pt, which is a common font size for publication graphics.</p></li>
+  <li>When you hit enter, nothing will happen. This is because what you've done is opened an invisible plot window in the background, which is ready to accept your plot.</li>
+  <li>Re-enter the plot function from step 11 of the Functions section above. Again, this can be done quickly using your keyboard's up arrow.</li>
+  <li>Enter the device off function to close your plot window as follows:
+    <pre><code>dev.off()</code></pre>
+  </li>
+  <li>Again...nothing will happen...apparently. Use your file browser to navigate to the statsTutorial directory. There, you should find "plot.png" there. Double click it to open the image in the default image viewer. You should now see a nicely formatted plot that you could add to a word processing document (see LibreOffice Word Processing tutorial).</li>
+</ol>
+
+<h1>Scripting</h1>
+How you do this will depend on your computer operating system. Follow the instructions for your operating system, whether linux, Window, or Mac.
+<ul>
+  <li>Linux users (Windows and Mac users, skip this step)</li>
   <ol>
     <li>To create an R script, you have to first create an R file, and open it in emacs. Typically, I do this by entering the following in Terminal:
-    <pre><code>emacs SomeFileName.R &</code></pre>
+    <pre><code>emacs statsTutorial/SomeFileName.R &</code></pre>
     The first time you open emacs, an introductory screen will appear. Check the "Never show it again" box, and click the "Dismiss startup screen" link. You will now see a blank document. This is where you write your script.
     </li>
     <li>Type <code>x&lt;-4</code>.</li>
     <li>Pass that line of code from your script to the R console by hitting <code>Ctrl+enter</code> on your keyboard. The first time you do this, you will be prompted to start a directory. Just hit <code>enter</code> to accept the default. A console screen will appear with the code that you passed to it. Your emacs script and R console will look as follows:
       <br><img src="TutorialStatisticalProgramming/Remacs.png" alt="R in emacs"></li>
   </ol>
-  <ol>
-    <li>Windows and mac users</li>
+  <li>Windows users (Linux and Mac users, skip this step)</li>
     <ol>
-      <li>Open R and create a new text file using the File menu bar like you would in any other software.</li>
-      <li>Type <code>x&lt;-4</code>.</li>
-      <li>Pass that line of code from your script to the R console by hitting <code>Windows + r</code> or <code>Apple + r</code> on your keyboard.</li>
-      <li> You can now enter and save R script in an R file and pass code to the console with a simple keystroke. Save and close the file using the menu buttons in emacs or R, as the case may be.</li>
+      <li>Open R</li>
+      <li>Create a new script file using the File menu bar as follows: File>New Script. A window with a blank document should appear in R. This is your script file.</li>
+      <li>Type <code>x&lt;-4</code> into the first line of your script.</li>
+      <li>Pass that line of code from your script to the R console by hitting <code>Ctrl + r</code> on your keyboard  (i.e., hold down Ctrl while hitting the letter, r). Your code should now appear in the console. You can now enter R code into a script and pass the code to the console for performing calculations using a simple keystroke.</li>
+      <li>Save the file using the File menu buttons like you would in saving any file.</li>
+      <li>Close the file.</li>
+      <li>Now reopen the file using the File menu buttons like you would in opening any file. You now have a script that you can close, open, edit, and save as needed.</li>
     </ol>
+  <li>Mac users (Linux and Windows users, skip this step)</li>
+  <ol>
+    <li>Open R</li>
+      <li>Create a new script file by clicking the icon at the top of the page that is called, "New empty document." A window with a blank document should appear in R. This is your script file.</li>
+      <li>Type <code>x&lt;-4</code> into the first line of your script.</li>
+      <li>Pass that line of code from your script to the R console by hitting <code>Command + Return</code> on your keyboard  (i.e., hold down Command while hitting Return). Your code should now appear in the console. You can now enter R code into a script and pass the code to the console for performing calculations using a simple keystroke.</li>
+      <li>Save the file using the File menu buttons like you would in saving any file.</li>
+      <li>Close the file.</li>
+    <li>Now reopen the file by clicking the icon at the top of the page that is called, "Open document." You now have a script that you can close, open, edit, and save as needed.</li>
   </ol>
+</ul>
 
 <h1>Exercise: An archaeological analysis</h1>
 <p>You will now bring all methods together to script an archaeological analysis using R code. You will evaluate a hypothesis for a series of archaeological features that were recently discovered in satellite imagery. These mysterious features are V-shaped stone walls that occur in the Andean highlands of South America. Here's an example of one of these archaeological features as seen in satellite imagery:
